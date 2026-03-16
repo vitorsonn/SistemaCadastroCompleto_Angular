@@ -1,0 +1,34 @@
+import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { AppRoutingModule } from './app-routing-module';
+import { App } from './app';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ProductComponent } from './product-component/product-component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { HomeComponent } from './home-component/home-component';
+import { FooterComponent } from './footer-component/footer-component';
+import { ClientComponent } from './client-component/client-component';
+import { NavbarComponent } from './navbar-component/navbar-component';
+
+@NgModule({
+  declarations: [
+    App,
+    ProductComponent,
+    HomeComponent,
+    FooterComponent,
+    ClientComponent,
+    NavbarComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    NgbModule,
+    ReactiveFormsModule
+  ],
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+  ],
+  bootstrap: [App]
+})
+export class AppModule { }
