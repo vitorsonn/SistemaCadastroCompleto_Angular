@@ -1,0 +1,49 @@
+import { Component,signal,OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { Client } from '../client';
+import { ClientService } from '../client-service';
+
+@Component({
+  selector: 'app-client-component',
+  standalone: false,
+  templateUrl: './client-component.html',
+  styleUrl: './client-component.css',
+})
+export class ClientComponent implements OnInit{
+
+  formGroupClient: FormGroup;
+  clients = signal<Client[]>([])
+
+  constructor(private formBuilder: FormBuilder, private service: ClientService) {
+    this.formGroupClient = formBuilder.group({
+      id: [''],
+      name: [''],
+      email: [''],
+      phone: [''],
+      city: [''],
+      document: [''],
+      birthDate: [''],
+      gender: [''],
+      maritalStatus: [''],
+    });
+  }
+
+  ngOnInit(): void {
+    this.service.getAllClients().subscribe({
+      next: (json) => this.clients.set(json)
+    })
+  }
+
+  save(){
+    this.service.save(this.formGroupClient.value).subscribe({
+      next: (json) => {
+        this.clients.update(clients => [...clients, json])
+        this.formGroupClient.reset()
+      }
+    })
+  }
+
+  
+
+
+}

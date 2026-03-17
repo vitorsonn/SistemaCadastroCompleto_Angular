@@ -1,0 +1,58 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Product 1",
+      "price": 10.99,
+      "description": "Description for Product 1"
+    },
+    {
+      "id": 2,
+      "name": "Product 2",
+      "price": 20.99,
+      "description": "Description for Product 2"
+    },
+    {
+      "id": 3,
+      "name": "Product 3",
+      "price": 30.99,
+      "description": "Description for Product 3"
+    },
+    {
+      "id": 4,
+      "name": "ggIzzI",
+      "price": 40,
+      "description": "GG izi mf"
+    },
+    {
+      "id": 5,
+      "name": "1",
+      "description": "1",
+      "price": "1"
+    }
+  ],
+  "clients": [
+    {
+      "id": 1,
+      "name": "sonn",
+      "email": "vitor@email.com",
+      "phone": "11943592196",
+      "city": "Itu",
+      "document": "1284192412",
+      "birthDate": "04/02/2006",
+      "gender": "Masculino",
+      "maritalStatus": "soltero"
+    },
+    {
+      "id": 2,
+      "name": "asdasd",
+      "email": "asdasd",
+      "phone": "123123",
+      "city": "12312",
+      "document": "asdasd",
+      "birthDate": "2026-03-19",
+      "gender": "M",
+      "maritalStatus": "single"
+    }
+  ]
+}
