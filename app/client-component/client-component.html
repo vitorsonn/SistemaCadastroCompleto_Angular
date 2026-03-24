@@ -76,7 +76,9 @@
       </div>
     </div>
 
-    <button (click)="save()" type="submit" class="btn btn-primary">Salvar</button>
+    <button *ngIf="!isEditing" (click)="save()" type="submit" class="btn btn-primary">Salvar</button>
+    <button  *ngIf="isEditing" type="submit" class="btn btn-primary" (click)="update()">Atualizar</button>
+
   </form>
 
   <div class="mt-4">
@@ -93,6 +95,8 @@
         <th scope="col">Nascimento</th>
         <th scope="col">Gênero</th>
         <th scope="col">Estado civil</th>
+        <th scope="col">Remover</th>
+        <th scope="col">Alterar</th>
       </tr>
     </thead>
     <tbody>
@@ -105,6 +109,12 @@
         <td>{{ c.birthDate | date: 'dd/MM/yyyy' }}</td>
         <td>{{ c.gender }}</td>
         <td>{{ c.maritalStatus }}</td>
+        <td>
+          <button class="btn btn-danger" (click)="delete(c)">Remover</button>
+        </td>
+        <td>
+          <button class="btn btn-secondary" (click)="onClickUpdate(c)">Alterar</button>
+        </td>
       </tr>
     </tbody>
   </table>

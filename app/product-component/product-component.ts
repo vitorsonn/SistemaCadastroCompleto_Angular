@@ -12,6 +12,7 @@ import { ProductService } from '../product-service';
 export class ProductComponent implements OnInit {
   formGroupProduct: FormGroup;
   products = signal<Product[]>([]);
+  isEditing: boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -41,4 +42,33 @@ export class ProductComponent implements OnInit {
      }
     );
  }
+
+
+ delete(product: Product){
+  this.service.delete(product).subscribe(
+    {
+      next: () => {
+        this.products.update(products => products.filter(p => p.id !== product.id))
+      }
+    }
+  )
+ }
+
+  update() {
+     this.service.update(this.formGroupProduct.value).subscribe(
+        {
+          next: json => {
+            this.products.update(products => products.map(p => p.id === json.id ? json : p));
+            this.isEditing = false;
+            this.formGroupProduct.reset();
+          }
+        }
+      )
+  }
+
+   onClickUpdate(product: Product) {
+     this.formGroupProduct.setValue(product);
+      this.isEditing = true;
+
+  }
 }

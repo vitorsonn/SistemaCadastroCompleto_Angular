@@ -3,8 +3,8 @@
     {
       "id": 1,
       "name": "Product 1",
-      "price": 10.99,
-      "description": "Description for Product 1"
+      "description": "Description for Product 1",
+      "price": "10"
     },
     {
       "id": 2,
@@ -13,28 +13,16 @@
       "description": "Description for Product 2"
     },
     {
-      "id": 3,
-      "name": "Product 3",
-      "price": 30.99,
-      "description": "Description for Product 3"
-    },
-    {
       "id": 4,
       "name": "ggIzzI",
       "price": 40,
       "description": "GG izi mf"
-    },
-    {
-      "id": 5,
-      "name": "1",
-      "description": "1",
-      "price": "1"
     }
   ],
   "clients": [
     {
       "id": 1,
-      "name": "sonn",
+      "name": "son",
       "email": "vitor@email.com",
       "phone": "11943592196",
       "city": "Itu",

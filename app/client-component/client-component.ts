@@ -13,6 +13,7 @@ export class ClientComponent implements OnInit{
 
   formGroupClient: FormGroup;
   clients = signal<Client[]>([])
+  isEditing: boolean = false;
 
   constructor(private formBuilder: FormBuilder, private service: ClientService) {
     this.formGroupClient = formBuilder.group({
@@ -41,6 +42,33 @@ export class ClientComponent implements OnInit{
         this.formGroupClient.reset()
       }
     })
+  }
+
+   delete(client: Client){
+    this.service.delete(client).subscribe(
+      {
+        next: () => {
+          this.clients.update(clients => clients.filter(c => c.id !== c.id))
+        }
+      }
+    )
+   }
+
+   update() {
+     this.service.update(this.formGroupClient.value).subscribe(
+        {
+          next: json => {
+            this.clients.update(clients => clients.map(c => c.id === json.id ? json : c));
+            this.isEditing = false;
+            this.formGroupClient.reset();
+          }
+        }
+      )
+  }
+
+  onClickUpdate(client: Client){
+    this.formGroupClient.setValue(client)
+    this.isEditing = true;
   }
 
   
